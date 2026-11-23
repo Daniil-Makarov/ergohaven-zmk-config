@@ -410,12 +410,14 @@
         // F24 / F23 (right half, next to volume): brightness up / down of the
         // qube dongle screen, which listens for these keycodes. The host has
         // no binds on them.
+        // &tog 12 (right bottom finger key): nav digits numpad <-> regular,
+        // see nav_digits.
         adj {
             bindings = <
 &kp LG(LC(LS(PRINTSCREEN)))  &kp LG(LS(PRINTSCREEN))  &kp F9  &kp F10  &kp F11  &kp F12                  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2      &bt BT_SEL 3  &bt BT_SEL 4          &hold_bt BT_CLR_CMD 0
 &kp LC(PRINTSCREEN)          &kp PRINTSCREEN          &kp F5  &kp F6   &kp F7   &kp F8                   &out OUT_BLE  &kp C_VOL_DN  &kp C_MUTE        &kp C_VOL_UP  &kp F24               &kp LS(CAPSLOCK)
 &kp LG(LC(PRINTSCREEN))      &kp LG(PRINTSCREEN)      &kp F1  &kp F2   &kp F3   &kp F4                   &out OUT_USB  &kp C_PREV    &kp C_PLAY_PAUSE  &kp C_NEXT    &kp F23               &tog 9
-                                                      &hold_boot 0 0  &studio_unlock  &none  &none  &none    &none  &none  &trans  &none  &hold_boot 0 0
+                                                      &hold_boot 0 0  &studio_unlock  &none  &none  &none    &none  &none  &trans  &tog 12  &hold_boot 0 0
             >;
 
             display-name = "Adjust";
@@ -488,6 +490,35 @@
 
             display-name = "Nav";
         };
+
+        // Flag for the nav digit mode, toggled on adj; all &trans. Off (the
+        // default): nav sends numpad digits KP_0..9. On: nav_digits overlays
+        // them with the regular digit-row keycodes. While it is on, the qube
+        // dongle screen shows its name instead of En/Ru (the screen shows the
+        // highest active layer).
+        digits_flag {
+            bindings = <
+&trans  &trans  &trans  &trans  &trans  &trans                    &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans                    &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans                    &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans
+            >;
+
+            display-name = "123";
+        };
+
+        // Overlay on top of nav while digits_flag is on (see conditional_layers):
+        // regular digit-row keycodes in place of the numpad ones.
+        nav_digits {
+            bindings = <
+&trans  &trans  &trans  &trans  &trans  &trans                    &trans  &kp N7  &kp N8  &kp N9  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans                    &trans  &kp N4  &kp N5  &kp N6  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans                    &trans  &kp N1  &kp N2  &kp N3  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans    &kp N0  &trans  &trans  &trans  &trans
+            >;
+
+            display-name = "Nav";
+        };
     };
 
     conditional_layers {
@@ -496,6 +527,11 @@
         nav_ru {
             if-layers = <1 2>;
             then-layer = <11>;
+        };
+
+        nav_digits {
+            if-layers = <2 12>;
+            then-layer = <13>;
         };
     };
 };
