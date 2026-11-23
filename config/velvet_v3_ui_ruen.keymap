@@ -377,10 +377,10 @@
 
         nav {
             bindings = <
-&kp LC(X)           &kp LC(LS(LEFT_ARROW))  &kp PAGE_DOWN    &kp UP          &kp PAGE_UP      &kp LC(LS(RIGHT_ARROW))                    &kp DELETE       &kp N7         &kp N8     &kp N9   &kp EQUAL     &kp INSERT
-&kp LA(UP_ARROW)    &kp LC(LEFT_ARROW)      &kp LEFT_ARROW   &kp DOWN_ARROW  &kp RIGHT_ARROW  &kp LC(RIGHT_ARROW)                        &kp FSLH         &kp N4         &kp N5     &kp N6   &kp MINUS     &kp UNDERSCORE
-&kp LA(DOWN_ARROW)  &kp LA(LEFT_ARROW)      &kp HOME         &kp LGUI        &kp END          &kp LA(RIGHT_ARROW)                        &kp STAR         &kp N1         &kp N2     &kp N3   &kp PLUS      &kp DELETE
-                                            &kp LC(LS(TAB))  &kp LC(TAB)     &trans           &trans                   &trans    &kp N0  &mo 5            &trans         &kp COMMA  &kp DOT
+&kp LC(X)           &kp LC(LS(LEFT_ARROW))  &kp PAGE_DOWN    &kp UP          &kp PAGE_UP      &kp LC(LS(RIGHT_ARROW))                    &kp DELETE       &kp KP_N7      &kp KP_N8  &kp KP_N9 &kp EQUAL     &kp INSERT
+&kp LA(UP_ARROW)    &kp LC(LEFT_ARROW)      &kp LEFT_ARROW   &kp DOWN_ARROW  &kp RIGHT_ARROW  &kp LC(RIGHT_ARROW)                        &kp FSLH         &kp KP_N4      &kp KP_N5  &kp KP_N6 &kp MINUS     &kp UNDERSCORE
+&kp LA(DOWN_ARROW)  &kp LA(LEFT_ARROW)      &kp HOME         &kp LGUI        &kp END          &kp LA(RIGHT_ARROW)                        &kp STAR         &kp KP_N1      &kp KP_N2  &kp KP_N3 &kp PLUS      &kp DELETE
+                                            &kp LC(LS(TAB))  &kp LC(TAB)     &trans           &trans                   &trans    &kp KP_N0 &mo 5            &trans         &kp COMMA  &kp DOT
             >;
 
             display-name = "Nav";
