@@ -252,9 +252,13 @@
             keep-mods = <(MOD_LCTL|MOD_LALT|MOD_LGUI|MOD_RCTL|MOD_RALT|MOD_RGUI)>;
         };
 
+        // F15 instead of RU_COMMA: in ru(typo) the comma is Shift+/, which
+        // browsers report as Shift+"." (YouTube: speed up instead of a frame
+        // back). The host maps F15 to an unshifted comma in both layouts
+        // (xkb option custom:f15_comma in ~/nix/home/dotfiles/xkb).
         ru_comma: ru_comma {
             compatible = "zmk,behavior-mod-morph";
-            bindings = <&kp RU_COMMA>, <&kp COMMA>;
+            bindings = <&kp F15>, <&kp COMMA>;
 
             #binding-cells = <0>;
             mods = <(MOD_LCTL|MOD_LALT|MOD_LGUI|MOD_RCTL|MOD_RALT|MOD_RGUI)>;
