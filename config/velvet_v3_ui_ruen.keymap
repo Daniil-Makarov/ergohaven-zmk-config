@@ -314,6 +314,101 @@
             keep-mods = <(MOD_LCTL|MOD_LALT|MOD_LGUI|MOD_RCTL|MOD_RALT|MOD_RGUI)>;
         };
 
+        // nav digits: numpad KP_Nx on a plain tap (and with Shift alone), the
+        // regular digit-row Nx while Ctrl/Alt/GUI is held, so digit hotkeys
+        // (Super+1, Ctrl+1, Alt+Shift+1...) get the usual keycodes. The
+        // nav_digits overlay sends Nx in every case anyway.
+
+        nav_n0: nav_n0 {
+            compatible = "zmk,behavior-mod-morph";
+            bindings = <&kp KP_N0>, <&kp N0>;
+
+            #binding-cells = <0>;
+            mods = <(MOD_LCTL|MOD_LALT|MOD_LGUI|MOD_RCTL|MOD_RALT|MOD_RGUI)>;
+            keep-mods = <(MOD_LCTL|MOD_LALT|MOD_LGUI|MOD_RCTL|MOD_RALT|MOD_RGUI)>;
+        };
+
+        nav_n1: nav_n1 {
+            compatible = "zmk,behavior-mod-morph";
+            bindings = <&kp KP_N1>, <&kp N1>;
+
+            #binding-cells = <0>;
+            mods = <(MOD_LCTL|MOD_LALT|MOD_LGUI|MOD_RCTL|MOD_RALT|MOD_RGUI)>;
+            keep-mods = <(MOD_LCTL|MOD_LALT|MOD_LGUI|MOD_RCTL|MOD_RALT|MOD_RGUI)>;
+        };
+
+        nav_n2: nav_n2 {
+            compatible = "zmk,behavior-mod-morph";
+            bindings = <&kp KP_N2>, <&kp N2>;
+
+            #binding-cells = <0>;
+            mods = <(MOD_LCTL|MOD_LALT|MOD_LGUI|MOD_RCTL|MOD_RALT|MOD_RGUI)>;
+            keep-mods = <(MOD_LCTL|MOD_LALT|MOD_LGUI|MOD_RCTL|MOD_RALT|MOD_RGUI)>;
+        };
+
+        nav_n3: nav_n3 {
+            compatible = "zmk,behavior-mod-morph";
+            bindings = <&kp KP_N3>, <&kp N3>;
+
+            #binding-cells = <0>;
+            mods = <(MOD_LCTL|MOD_LALT|MOD_LGUI|MOD_RCTL|MOD_RALT|MOD_RGUI)>;
+            keep-mods = <(MOD_LCTL|MOD_LALT|MOD_LGUI|MOD_RCTL|MOD_RALT|MOD_RGUI)>;
+        };
+
+        nav_n4: nav_n4 {
+            compatible = "zmk,behavior-mod-morph";
+            bindings = <&kp KP_N4>, <&kp N4>;
+
+            #binding-cells = <0>;
+            mods = <(MOD_LCTL|MOD_LALT|MOD_LGUI|MOD_RCTL|MOD_RALT|MOD_RGUI)>;
+            keep-mods = <(MOD_LCTL|MOD_LALT|MOD_LGUI|MOD_RCTL|MOD_RALT|MOD_RGUI)>;
+        };
+
+        nav_n5: nav_n5 {
+            compatible = "zmk,behavior-mod-morph";
+            bindings = <&kp KP_N5>, <&kp N5>;
+
+            #binding-cells = <0>;
+            mods = <(MOD_LCTL|MOD_LALT|MOD_LGUI|MOD_RCTL|MOD_RALT|MOD_RGUI)>;
+            keep-mods = <(MOD_LCTL|MOD_LALT|MOD_LGUI|MOD_RCTL|MOD_RALT|MOD_RGUI)>;
+        };
+
+        nav_n6: nav_n6 {
+            compatible = "zmk,behavior-mod-morph";
+            bindings = <&kp KP_N6>, <&kp N6>;
+
+            #binding-cells = <0>;
+            mods = <(MOD_LCTL|MOD_LALT|MOD_LGUI|MOD_RCTL|MOD_RALT|MOD_RGUI)>;
+            keep-mods = <(MOD_LCTL|MOD_LALT|MOD_LGUI|MOD_RCTL|MOD_RALT|MOD_RGUI)>;
+        };
+
+        nav_n7: nav_n7 {
+            compatible = "zmk,behavior-mod-morph";
+            bindings = <&kp KP_N7>, <&kp N7>;
+
+            #binding-cells = <0>;
+            mods = <(MOD_LCTL|MOD_LALT|MOD_LGUI|MOD_RCTL|MOD_RALT|MOD_RGUI)>;
+            keep-mods = <(MOD_LCTL|MOD_LALT|MOD_LGUI|MOD_RCTL|MOD_RALT|MOD_RGUI)>;
+        };
+
+        nav_n8: nav_n8 {
+            compatible = "zmk,behavior-mod-morph";
+            bindings = <&kp KP_N8>, <&kp N8>;
+
+            #binding-cells = <0>;
+            mods = <(MOD_LCTL|MOD_LALT|MOD_LGUI|MOD_RCTL|MOD_RALT|MOD_RGUI)>;
+            keep-mods = <(MOD_LCTL|MOD_LALT|MOD_LGUI|MOD_RCTL|MOD_RALT|MOD_RGUI)>;
+        };
+
+        nav_n9: nav_n9 {
+            compatible = "zmk,behavior-mod-morph";
+            bindings = <&kp KP_N9>, <&kp N9>;
+
+            #binding-cells = <0>;
+            mods = <(MOD_LCTL|MOD_LALT|MOD_LGUI|MOD_RCTL|MOD_RALT|MOD_RGUI)>;
+            keep-mods = <(MOD_LCTL|MOD_LALT|MOD_LGUI|MOD_RCTL|MOD_RALT|MOD_RGUI)>;
+        };
+
 
 
 
@@ -363,7 +458,7 @@
 &kp TAB    &kp Q         &kp W        &kp E         &kp R              &kp T                                      &kp Y         &kp U               &kp I        &kp O        &kp P            &kp EXCLAMATION
 &layer_ru  &hrm LCTRL A  &hrm LALT S  &hrm LGUI D   &hrm LEFT_SHIFT F  &kp G                                      &kp H         &hrm RIGHT_SHIFT J  &hrm RGUI K  &hrm RALT L  &hrm RCTRL SEMI  &kp SQT
 &kp DQT    &kp Z         &kp X        &kp C         &kp V              &kp B                                      &kp N         &kp M               &kp MINUS    &kp HASH     &kp SLASH        &kp DELETE
-                         &kp ESC      &kp QUESTION  &mo 6              &mok 2 SPACE  &kp BACKSPACE    &kp RETURN  &mok 3 SPACE  &trans              &kp COMMA    &kp DOT
+                         &kp ESC      &kp QUESTION  &mo 9              &mok 3 SPACE  &kp BACKSPACE    &kp RETURN  &mok 6 SPACE  &trans              &kp COMMA    &kp DOT
             >;
 
             display-name = "En";
@@ -375,16 +470,64 @@
 &kp TAB           &kp Q         &kp W            &kp E             &kp R              &kp T                                      &kp Y         &kp U               &kp I             &kp O             &kp P              &ru_ha
 &layer_en         &hrm LCTRL A  &hrm LEFT_ALT S  &hrm LEFT_GUI D   &hrm LEFT_SHIFT F  &kp G                                      &kp H         &hrm RIGHT_SHIFT J  &hrm RIGHT_GUI K  &hrm LEFT_ALT L   &hrm RCTRL SEMI    &kp SQT
 &ru_dqt           &kp Z         &kp X            &kp C             &kp V              &kp B                                      &kp N         &kp M               &ru_be            &ru_yu            &ru_hard           &kp DELETE
-                                &kp ESC          &ru_qmark         &mo 6              &mok 2 SPACE  &kp BACKSPACE    &kp RETURN  &mok 4 SPACE  &trans              &ru_comma         &ru_dot
+                                &kp ESC          &ru_qmark         &mo 9              &mok 3 SPACE  &kp BACKSPACE    &kp RETURN  &mok 7 SPACE  &trans              &ru_comma         &ru_dot
             >;
+        };
+
+        // Layer order matters: a higher index wins on non-&trans keys, and the
+        // qube dongle screen shows the name of the highest active layer. So
+        // the always-on flag and the nav overlays sit right above nav, below
+        // sym/adj: otherwise they shadow adj keys and its name on the screen.
+
+        // Flag for the nav digit mode, toggled on adj; all &trans. Off (the
+        // default): nav sends numpad digits KP_0..9 (regular ones under
+        // Ctrl/Alt/GUI, see nav_n0..9). On: nav_digits overlays
+        // them with the regular digit-row keycodes. While it is on, the qube
+        // dongle screen shows its name instead of En/Ru (the screen shows the
+        // highest active layer).
+        digits_flag {
+            bindings = <
+&trans  &trans  &trans  &trans  &trans  &trans                    &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans                    &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans                    &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans
+            >;
+
+            display-name = "123";
         };
 
         nav {
             bindings = <
-&kp LC(X)           &kp LC(LS(LEFT_ARROW))  &kp PAGE_DOWN    &kp UP          &kp PAGE_UP      &kp LC(LS(RIGHT_ARROW))                    &kp DELETE       &kp KP_N7      &kp KP_N8  &kp KP_N9 &kp EQUAL     &kp INSERT
-&kp LA(UP_ARROW)    &kp LC(LEFT_ARROW)      &kp LEFT_ARROW   &kp DOWN_ARROW  &kp RIGHT_ARROW  &kp LC(RIGHT_ARROW)                        &kp FSLH         &kp KP_N4      &kp KP_N5  &kp KP_N6 &kp MINUS     &kp UNDERSCORE
-&kp LA(DOWN_ARROW)  &kp LA(LEFT_ARROW)      &kp HOME         &kp LGUI        &kp END          &kp LA(RIGHT_ARROW)                        &kp STAR         &kp KP_N1      &kp KP_N2  &kp KP_N3 &kp PLUS      &kp DELETE
-                                            &kp LC(LS(TAB))  &kp LC(TAB)     &trans           &trans                   &trans    &kp KP_N0 &mo 5            &trans         &kp COMMA  &kp DOT
+&kp LC(X)           &kp LC(LS(LEFT_ARROW))  &kp PAGE_DOWN    &kp UP          &kp PAGE_UP      &kp LC(LS(RIGHT_ARROW))                    &kp DELETE       &nav_n7        &nav_n8    &nav_n9   &kp EQUAL     &kp INSERT
+&kp LA(UP_ARROW)    &kp LC(LEFT_ARROW)      &kp LEFT_ARROW   &kp DOWN_ARROW  &kp RIGHT_ARROW  &kp LC(RIGHT_ARROW)                        &kp FSLH         &nav_n4        &nav_n5    &nav_n6   &kp MINUS     &kp UNDERSCORE
+&kp LA(DOWN_ARROW)  &kp LA(LEFT_ARROW)      &kp HOME         &kp LGUI        &kp END          &kp LA(RIGHT_ARROW)                        &kp STAR         &nav_n1        &nav_n2    &nav_n3   &kp PLUS      &kp DELETE
+                                            &kp LC(LS(TAB))  &kp LC(TAB)     &trans           &trans                   &trans    &nav_n0  &mo 8            &trans         &kp COMMA  &kp DOT
+            >;
+
+            display-name = "Nav";
+        };
+
+        // Overlay on top of nav while the ru layer is active (see
+        // conditional_layers): `/`, `,` and `.` typed natively in the RU OS layout.
+        nav_ru {
+            bindings = <
+&trans  &trans  &trans  &trans  &trans  &trans                    &trans    &trans  &trans  &trans     &trans     &trans
+&trans  &trans  &trans  &trans  &trans  &trans                    &ru_fslh  &trans  &trans  &trans     &trans     &trans
+&trans  &trans  &trans  &trans  &trans  &trans                    &trans    &trans  &trans  &trans     &trans     &trans
+                &trans  &trans  &trans  &trans  &trans    &trans  &trans    &trans  &ru_comma  &ru_dot
+            >;
+
+            display-name = "Nav";
+        };
+
+        // Overlay on top of nav while digits_flag is on (see conditional_layers):
+        // regular digit-row keycodes in place of the numpad ones.
+        nav_digits {
+            bindings = <
+&trans  &trans  &trans  &trans  &trans  &trans                    &trans  &kp N7  &kp N8  &kp N9  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans                    &trans  &kp N4  &kp N5  &kp N6  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans                    &trans  &kp N1  &kp N2  &kp N3  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans    &kp N0  &trans  &trans  &trans  &trans
             >;
 
             display-name = "Nav";
@@ -395,7 +538,7 @@
 &trans  &trans  &kp LT         &kp CARET  &kp GT    &kp GRAVE                     &trans    &kp LBKT     &kp UNDER  &kp RBKT  &trans    &trans
 &trans  &trans  &kp LPAR       &kp COLON  &kp RPAR  &kp AMPS                      &kp HASH  &kp LBRC     &kp SEMI   &kp RBRC  &kp EXCL  &trans
 &trans  &trans  &kp BACKSLASH  &kp PIPE   &kp FSLH  &trans                        &trans    &kp PERCENT  &kp TILDE  &kp DLLR  &trans    &trans
-                &trans         &trans     &kp AT    &mo 5      &kp SQT    &trans  &trans    &trans       &trans     &trans
+                &trans         &trans     &kp AT    &mo 8      &kp SQT    &trans  &trans    &trans       &trans     &trans
             >;
 
             display-name = "Symbols";
@@ -407,21 +550,21 @@
 &trans  &kp RU_CYRILLIC_IO  &ru_lt         &ru_caret     &ru_gt         &ru_grave                     &trans    &ru_lbkt     &kp UNDER    &ru_rbkt  &trans    &trans
 &trans  &kp RU_NUMERO       &kp LPAR       &ru_colon     &kp RPAR       &ru_amps                      &ru_hash  &ru_lbrc     &ru_semi     &ru_rbrc  &kp EXCL  &trans
 &trans  &trans              &kp BACKSLASH  &ru_pipe      &ru_fslh       &trans                        &trans    &kp PERCENT  &ru_tilde    &ru_dllr  &trans    &trans
-                            &trans         &trans        &ru_at         &mo 5      &ru_sqt    &trans  &trans    &trans       &trans       &trans
+                            &trans         &trans        &ru_at         &mo 8      &ru_sqt    &trans  &trans    &trans       &trans       &trans
             >;
         };
 
         // F24 / F23 (right half, next to volume): brightness up / down of the
         // qube dongle screen, which listens for these keycodes. The host has
         // no binds on them.
-        // &tog 12 (right bottom finger key): nav digits numpad <-> regular,
+        // &tog 2 (right bottom finger key): nav digits numpad <-> regular,
         // see nav_digits.
         adj {
             bindings = <
 &kp LG(LC(LS(PRINTSCREEN)))  &kp LG(LS(PRINTSCREEN))  &kp F9  &kp F10  &kp F11  &kp F12                  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2      &bt BT_SEL 3  &bt BT_SEL 4          &hold_bt BT_CLR_CMD 0
 &kp LC(PRINTSCREEN)          &kp PRINTSCREEN          &kp F5  &kp F6   &kp F7   &kp F8                   &out OUT_BLE  &kp C_VOL_DN  &kp C_MUTE        &kp C_VOL_UP  &kp F24               &kp LS(CAPSLOCK)
-&kp LG(LC(PRINTSCREEN))      &kp LG(PRINTSCREEN)      &kp F1  &kp F2   &kp F3   &kp F4                   &out OUT_USB  &kp C_PREV    &kp C_PLAY_PAUSE  &kp C_NEXT    &kp F23               &tog 9
-                                                      &hold_boot 0 0  &studio_unlock  &none  &none  &none    &none  &none  &trans  &tog 12  &hold_boot 0 0
+&kp LG(LC(PRINTSCREEN))      &kp LG(PRINTSCREEN)      &kp F1  &kp F2   &kp F3   &kp F4                   &out OUT_USB  &kp C_PREV    &kp C_PLAY_PAUSE  &kp C_NEXT    &kp F23               &tog 12
+                                                      &hold_boot 0 0  &studio_unlock  &none  &none  &none    &none  &none  &trans  &tog 2  &hold_boot 0 0
             >;
 
             display-name = "Adjust";
@@ -430,7 +573,7 @@
         mouse {
             bindings = <
 &trans  &trans  &trans    &trans    &trans    &trans                    &trans  &trans    &trans    &trans    &trans  &trans
-&trans  &mo 7   &mkp MB3  &mkp MB2  &mkp MB1  &mo 8                     &mo 8   &mkp MB1  &mkp MB2  &mkp MB3  &mo 7   &trans
+&trans  &mo 10  &mkp MB3  &mkp MB2  &mkp MB1  &mo 11                    &mo 11  &mkp MB1  &mkp MB2  &mkp MB3  &mo 10  &trans
 &trans  &trans  &trans    &trans    &trans    &trans                    &trans  &trans    &trans    &trans    &trans  &trans
                 &trans    &trans    &trans    &trans  &trans    &trans  &trans  &trans    &trans    &trans
             >;
@@ -464,8 +607,8 @@
             bindings = <
 &kp H  &kp TAB         &kp Q    &kp W  &kp E   &kp R                              &trans  &trans  &trans  &trans  &trans  &trans
 &kp T  &kp LEFT_SHIFT  &kp A    &kp S  &kp D   &kp F                              &trans  &trans  &trans  &trans  &trans  &trans
-&kp B  &kp LCTRL       &kp Z    &kp X  &kp C   &kp V                              &trans  &trans  &trans  &trans  &trans  &tog 9
-                       &kp ESC  &kp G  &mo 10  &kp SPACE  &kp LEFT_ALT    &trans  &trans  &trans  &trans  &trans
+&kp B  &kp LCTRL       &kp Z    &kp X  &kp C   &kp V                              &trans  &trans  &trans  &trans  &trans  &tog 12
+                       &kp ESC  &kp G  &mo 13  &kp SPACE  &kp LEFT_ALT    &trans  &trans  &trans  &trans  &trans
             >;
 
             display-name = "Game";
@@ -481,61 +624,19 @@
 
             display-name = "Game Nums";
         };
-
-        // Overlay on top of nav while the ru layer is active (see
-        // conditional_layers): `/`, `,` and `.` typed natively in the RU OS layout.
-        nav_ru {
-            bindings = <
-&trans  &trans  &trans  &trans  &trans  &trans                    &trans    &trans  &trans  &trans     &trans     &trans
-&trans  &trans  &trans  &trans  &trans  &trans                    &ru_fslh  &trans  &trans  &trans     &trans     &trans
-&trans  &trans  &trans  &trans  &trans  &trans                    &trans    &trans  &trans  &trans     &trans     &trans
-                &trans  &trans  &trans  &trans  &trans    &trans  &trans    &trans  &ru_comma  &ru_dot
-            >;
-
-            display-name = "Nav";
-        };
-
-        // Flag for the nav digit mode, toggled on adj; all &trans. Off (the
-        // default): nav sends numpad digits KP_0..9. On: nav_digits overlays
-        // them with the regular digit-row keycodes. While it is on, the qube
-        // dongle screen shows its name instead of En/Ru (the screen shows the
-        // highest active layer).
-        digits_flag {
-            bindings = <
-&trans  &trans  &trans  &trans  &trans  &trans                    &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans                    &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans                    &trans  &trans  &trans  &trans  &trans  &trans
-                &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans
-            >;
-
-            display-name = "123";
-        };
-
-        // Overlay on top of nav while digits_flag is on (see conditional_layers):
-        // regular digit-row keycodes in place of the numpad ones.
-        nav_digits {
-            bindings = <
-&trans  &trans  &trans  &trans  &trans  &trans                    &trans  &kp N7  &kp N8  &kp N9  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans                    &trans  &kp N4  &kp N5  &kp N6  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans                    &trans  &kp N1  &kp N2  &kp N3  &trans  &trans
-                &trans  &trans  &trans  &trans  &trans    &kp N0  &trans  &trans  &trans  &trans
-            >;
-
-            display-name = "Nav";
-        };
     };
 
     conditional_layers {
         compatible = "zmk,conditional-layers";
 
         nav_ru {
-            if-layers = <1 2>;
-            then-layer = <11>;
+            if-layers = <1 3>;
+            then-layer = <4>;
         };
 
         nav_digits {
-            if-layers = <2 12>;
-            then-layer = <13>;
+            if-layers = <3 2>;
+            then-layer = <5>;
         };
     };
 };
@@ -553,7 +654,7 @@
     // zip_scroll_snap locks the scroll to the dominant axis (no sideways
     // drift while scrolling vertically).
     scroller {
-        layers = <7>;
+        layers = <10>;
         input-processors =
             <&zip_xy_transform INPUT_TRANSFORM_Y_INVERT>,
             <&zip_xy_scaler 1 6>,
@@ -562,7 +663,7 @@
     };
 
     sniper {
-        layers = <8>;
+        layers = <11>;
         input-processors = <&zip_xy_scaler 1 4>;
     };
 };
