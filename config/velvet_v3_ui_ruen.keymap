@@ -388,19 +388,19 @@
         // on and off over Raw HID (host_layers/ in this repo; watchers:
         // velvet-sync in ~/nix for Hyprland, host/windows/ for Windows).
         // Never toggled from the keymap.
-        // Instant modifiers instead of home-row mods: A S D F are plain
-        // letters (Blender uses all of them: select all, scale, duplicate,
-        // fill), and plain Ctrl / Shift / Alt sit on keys Blender has no use
-        // for: Ctrl on the En/Ru switch (pinky, home row), Shift on `"`
+        // Instant modifiers on top of the home-row mods: plain Ctrl / Shift /
+        // Alt (no hold-tap delay, e.g. Shift+click) sit on keys Blender has no
+        // use for: Ctrl on the En/Ru switch (pinky, home row), Shift on `"`
         // (pinky, bottom row), Alt on `?` (middle finger, under C). The En/Ru
-        // switch moves to nav (see nav_blender). Right-hand home-row mods stay
-        // (Super for Hyprland, mods for typing).
+        // switch moves to nav (see nav_blender). The home-row mods of both
+        // hands stay as they are (&trans): Super for Hyprland hotkeys, and
+        // A S D F still tap as letters (Blender uses all of them).
         // While it is on, the qube dongle screen shows "Blender" instead of
         // En/Ru (the screen shows the highest active layer).
         blender {
             bindings = <
 &trans      &trans  &trans  &trans  &trans  &trans                    &trans  &trans  &trans  &trans  &trans  &trans
-&kp LCTRL   &kp A   &kp S   &kp D   &kp F   &trans                    &trans  &trans  &trans  &trans  &trans  &trans
+&kp LCTRL   &trans  &trans  &trans  &trans  &trans                    &trans  &trans  &trans  &trans  &trans  &trans
 &kp LSHIFT  &trans  &trans  &trans  &trans  &trans                    &trans  &trans  &trans  &trans  &trans  &trans
                     &trans  &kp LALT  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans
             >;
