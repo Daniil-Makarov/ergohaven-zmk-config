@@ -1,0 +1,6 @@
+# This repository is also a Zephyr module: the build workflow passes it as
+# ZMK_EXTRA_MODULES when this file exists. It adds host_layers (see there).
+name: velvet-host-layers
+build:
+  cmake: host_layers
+  kconfig: host_layers/Kconfig

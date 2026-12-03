@@ -314,101 +314,6 @@
             keep-mods = <(MOD_LCTL|MOD_LALT|MOD_LGUI|MOD_RCTL|MOD_RALT|MOD_RGUI)>;
         };
 
-        // nav digits: numpad KP_Nx on a plain tap (and with Shift alone), the
-        // regular digit-row Nx while Ctrl/Alt/GUI is held, so digit hotkeys
-        // (Super+1, Ctrl+1, Alt+Shift+1...) get the usual keycodes. The
-        // nav_digits overlay sends Nx in every case anyway.
-
-        nav_n0: nav_n0 {
-            compatible = "zmk,behavior-mod-morph";
-            bindings = <&kp KP_N0>, <&kp N0>;
-
-            #binding-cells = <0>;
-            mods = <(MOD_LCTL|MOD_LALT|MOD_LGUI|MOD_RCTL|MOD_RALT|MOD_RGUI)>;
-            keep-mods = <(MOD_LCTL|MOD_LALT|MOD_LGUI|MOD_RCTL|MOD_RALT|MOD_RGUI)>;
-        };
-
-        nav_n1: nav_n1 {
-            compatible = "zmk,behavior-mod-morph";
-            bindings = <&kp KP_N1>, <&kp N1>;
-
-            #binding-cells = <0>;
-            mods = <(MOD_LCTL|MOD_LALT|MOD_LGUI|MOD_RCTL|MOD_RALT|MOD_RGUI)>;
-            keep-mods = <(MOD_LCTL|MOD_LALT|MOD_LGUI|MOD_RCTL|MOD_RALT|MOD_RGUI)>;
-        };
-
-        nav_n2: nav_n2 {
-            compatible = "zmk,behavior-mod-morph";
-            bindings = <&kp KP_N2>, <&kp N2>;
-
-            #binding-cells = <0>;
-            mods = <(MOD_LCTL|MOD_LALT|MOD_LGUI|MOD_RCTL|MOD_RALT|MOD_RGUI)>;
-            keep-mods = <(MOD_LCTL|MOD_LALT|MOD_LGUI|MOD_RCTL|MOD_RALT|MOD_RGUI)>;
-        };
-
-        nav_n3: nav_n3 {
-            compatible = "zmk,behavior-mod-morph";
-            bindings = <&kp KP_N3>, <&kp N3>;
-
-            #binding-cells = <0>;
-            mods = <(MOD_LCTL|MOD_LALT|MOD_LGUI|MOD_RCTL|MOD_RALT|MOD_RGUI)>;
-            keep-mods = <(MOD_LCTL|MOD_LALT|MOD_LGUI|MOD_RCTL|MOD_RALT|MOD_RGUI)>;
-        };
-
-        nav_n4: nav_n4 {
-            compatible = "zmk,behavior-mod-morph";
-            bindings = <&kp KP_N4>, <&kp N4>;
-
-            #binding-cells = <0>;
-            mods = <(MOD_LCTL|MOD_LALT|MOD_LGUI|MOD_RCTL|MOD_RALT|MOD_RGUI)>;
-            keep-mods = <(MOD_LCTL|MOD_LALT|MOD_LGUI|MOD_RCTL|MOD_RALT|MOD_RGUI)>;
-        };
-
-        nav_n5: nav_n5 {
-            compatible = "zmk,behavior-mod-morph";
-            bindings = <&kp KP_N5>, <&kp N5>;
-
-            #binding-cells = <0>;
-            mods = <(MOD_LCTL|MOD_LALT|MOD_LGUI|MOD_RCTL|MOD_RALT|MOD_RGUI)>;
-            keep-mods = <(MOD_LCTL|MOD_LALT|MOD_LGUI|MOD_RCTL|MOD_RALT|MOD_RGUI)>;
-        };
-
-        nav_n6: nav_n6 {
-            compatible = "zmk,behavior-mod-morph";
-            bindings = <&kp KP_N6>, <&kp N6>;
-
-            #binding-cells = <0>;
-            mods = <(MOD_LCTL|MOD_LALT|MOD_LGUI|MOD_RCTL|MOD_RALT|MOD_RGUI)>;
-            keep-mods = <(MOD_LCTL|MOD_LALT|MOD_LGUI|MOD_RCTL|MOD_RALT|MOD_RGUI)>;
-        };
-
-        nav_n7: nav_n7 {
-            compatible = "zmk,behavior-mod-morph";
-            bindings = <&kp KP_N7>, <&kp N7>;
-
-            #binding-cells = <0>;
-            mods = <(MOD_LCTL|MOD_LALT|MOD_LGUI|MOD_RCTL|MOD_RALT|MOD_RGUI)>;
-            keep-mods = <(MOD_LCTL|MOD_LALT|MOD_LGUI|MOD_RCTL|MOD_RALT|MOD_RGUI)>;
-        };
-
-        nav_n8: nav_n8 {
-            compatible = "zmk,behavior-mod-morph";
-            bindings = <&kp KP_N8>, <&kp N8>;
-
-            #binding-cells = <0>;
-            mods = <(MOD_LCTL|MOD_LALT|MOD_LGUI|MOD_RCTL|MOD_RALT|MOD_RGUI)>;
-            keep-mods = <(MOD_LCTL|MOD_LALT|MOD_LGUI|MOD_RCTL|MOD_RALT|MOD_RGUI)>;
-        };
-
-        nav_n9: nav_n9 {
-            compatible = "zmk,behavior-mod-morph";
-            bindings = <&kp KP_N9>, <&kp N9>;
-
-            #binding-cells = <0>;
-            mods = <(MOD_LCTL|MOD_LALT|MOD_LGUI|MOD_RCTL|MOD_RALT|MOD_RGUI)>;
-            keep-mods = <(MOD_LCTL|MOD_LALT|MOD_LGUI|MOD_RCTL|MOD_RALT|MOD_RGUI)>;
-        };
-
 
 
 
@@ -476,32 +381,39 @@
 
         // Layer order matters: a higher index wins on non-&trans keys, and the
         // qube dongle screen shows the name of the highest active layer. So
-        // the always-on flag and the nav overlays sit right above nav, below
+        // the blender flag and the nav overlays sit right above nav, below
         // sym/adj: otherwise they shadow adj keys and its name on the screen.
 
-        // Flag for the nav digit mode, toggled on adj; all &trans. Off (the
-        // default): nav sends numpad digits KP_0..9 (regular ones under
-        // Ctrl/Alt/GUI, see nav_n0..9). On: nav_digits overlays
-        // them with the regular digit-row keycodes. While it is on, the qube
-        // dongle screen shows its name instead of En/Ru (the screen shows the
-        // highest active layer).
-        digits_flag {
+        // Blender mode: on while a Blender window has focus. The host turns it
+        // on and off over Raw HID (host_layers/ in this repo; watchers:
+        // velvet-sync in ~/nix for Hyprland, host/windows/ for Windows).
+        // Never toggled from the keymap.
+        // Instant modifiers instead of home-row mods: A S D F are plain
+        // letters (Blender uses all of them: select all, scale, duplicate,
+        // fill), and plain Ctrl / Shift / Alt sit on keys Blender has no use
+        // for: Ctrl on the En/Ru switch (pinky, home row), Shift on `"`
+        // (pinky, bottom row), Alt on `?` (middle finger, under C). The En/Ru
+        // switch moves to nav (see nav_blender). Right-hand home-row mods stay
+        // (Super for Hyprland, mods for typing).
+        // While it is on, the qube dongle screen shows "Blender" instead of
+        // En/Ru (the screen shows the highest active layer).
+        blender {
             bindings = <
-&trans  &trans  &trans  &trans  &trans  &trans                    &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans                    &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans                    &trans  &trans  &trans  &trans  &trans  &trans
-                &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans
+&trans      &trans  &trans  &trans  &trans  &trans                    &trans  &trans  &trans  &trans  &trans  &trans
+&kp LCTRL   &kp A   &kp S   &kp D   &kp F   &trans                    &trans  &trans  &trans  &trans  &trans  &trans
+&kp LSHIFT  &trans  &trans  &trans  &trans  &trans                    &trans  &trans  &trans  &trans  &trans  &trans
+                    &trans  &kp LALT  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans
             >;
 
-            display-name = "123";
+            display-name = "Blender";
         };
 
         nav {
             bindings = <
-&kp LC(X)           &kp LC(LS(LEFT_ARROW))  &kp PAGE_DOWN    &kp UP          &kp PAGE_UP      &kp LC(LS(RIGHT_ARROW))                    &kp DELETE       &nav_n7        &nav_n8    &nav_n9   &kp EQUAL     &kp INSERT
-&kp LA(UP_ARROW)    &kp LC(LEFT_ARROW)      &kp LEFT_ARROW   &kp DOWN_ARROW  &kp RIGHT_ARROW  &kp LC(RIGHT_ARROW)                        &kp FSLH         &nav_n4        &nav_n5    &nav_n6   &kp MINUS     &kp UNDERSCORE
-&kp LA(DOWN_ARROW)  &kp LA(LEFT_ARROW)      &kp HOME         &kp LGUI        &kp END          &kp LA(RIGHT_ARROW)                        &kp STAR         &nav_n1        &nav_n2    &nav_n3   &kp PLUS      &kp DELETE
-                                            &kp LC(LS(TAB))  &kp LC(TAB)     &trans           &trans                   &trans    &nav_n0  &mo 8            &trans         &kp COMMA  &kp DOT
+&kp LC(X)           &kp LC(LS(LEFT_ARROW))  &kp PAGE_DOWN    &kp UP          &kp PAGE_UP      &kp LC(LS(RIGHT_ARROW))                    &kp DELETE       &kp N7   &kp N8     &kp N9   &kp EQUAL     &kp INSERT
+&kp LA(UP_ARROW)    &kp LC(LEFT_ARROW)      &kp LEFT_ARROW   &kp DOWN_ARROW  &kp RIGHT_ARROW  &kp LC(RIGHT_ARROW)                        &kp FSLH         &kp N4   &kp N5     &kp N6   &kp MINUS     &kp UNDERSCORE
+&kp LA(DOWN_ARROW)  &kp LA(LEFT_ARROW)      &kp HOME         &kp LGUI        &kp END          &kp LA(RIGHT_ARROW)                        &kp STAR         &kp N1   &kp N2     &kp N3   &kp PLUS      &kp DELETE
+                                            &kp LC(LS(TAB))  &kp LC(TAB)     &trans           &trans                   &trans    &kp N0  &mo 8            &trans   &kp COMMA  &kp DOT
             >;
 
             display-name = "Nav";
@@ -520,14 +432,21 @@
             display-name = "Nav";
         };
 
-        // Overlay on top of nav while digits_flag is on (see conditional_layers):
-        // regular digit-row keycodes in place of the numpad ones.
-        nav_digits {
+        // Overlay on top of nav while blender is on (see conditional_layers):
+        // the whole numpad for Blender's view keys. KP_0..9, `/` -> KP_SLASH
+        // (local view), `*` -> KP_MULTIPLY, `-` / `+` -> KP_MINUS / KP_PLUS
+        // (zoom), `.` -> KP_DOT (frame selected). Modifiers pass through
+        // (Ctrl+KP_1 = back view).
+        // Ctrl / Shift / Alt stay on the same keys as in the blender layer, so
+        // the order of pressing nav and a modifier does not matter. The En/Ru
+        // switch (its base key is Ctrl here) goes to nav's Alt+Left / Alt+Right
+        // keys, which Blender does not use: left = En, right = Ru.
+        nav_blender {
             bindings = <
-&trans  &trans  &trans  &trans  &trans  &trans                    &trans  &kp N7  &kp N8  &kp N9  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans                    &trans  &kp N4  &kp N5  &kp N6  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans                    &trans  &kp N1  &kp N2  &kp N3  &trans  &trans
-                &trans  &trans  &trans  &trans  &trans    &kp N0  &trans  &trans  &trans  &trans
+&trans      &trans     &trans  &trans  &trans  &trans                    &trans           &kp KP_N7  &kp KP_N8  &kp KP_N9  &trans        &trans
+&kp LCTRL   &trans     &trans  &trans  &trans  &trans                    &kp KP_SLASH     &kp KP_N4  &kp KP_N5  &kp KP_N6  &kp KP_MINUS  &trans
+&kp LSHIFT  &layer_en  &trans  &trans  &trans  &layer_ru                 &kp KP_MULTIPLY  &kp KP_N1  &kp KP_N2  &kp KP_N3  &kp KP_PLUS   &trans
+                       &trans  &kp LALT  &trans  &trans  &trans    &kp KP_N0  &trans  &trans  &trans  &kp KP_DOT
             >;
 
             display-name = "Nav";
@@ -557,14 +476,12 @@
         // F24 / F23 (right half, next to volume): brightness up / down of the
         // qube dongle screen, which listens for these keycodes. The host has
         // no binds on them.
-        // &tog 2 (right bottom finger key): nav digits numpad <-> regular,
-        // see nav_digits.
         adj {
             bindings = <
 &kp LG(LC(LS(PRINTSCREEN)))  &kp LG(LS(PRINTSCREEN))  &kp F9  &kp F10  &kp F11  &kp F12                  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2      &bt BT_SEL 3  &bt BT_SEL 4          &hold_bt BT_CLR_CMD 0
 &kp LC(PRINTSCREEN)          &kp PRINTSCREEN          &kp F5  &kp F6   &kp F7   &kp F8                   &out OUT_BLE  &kp C_VOL_DN  &kp C_MUTE        &kp C_VOL_UP  &kp F24               &kp LS(CAPSLOCK)
 &kp LG(LC(PRINTSCREEN))      &kp LG(PRINTSCREEN)      &kp F1  &kp F2   &kp F3   &kp F4                   &out OUT_USB  &kp C_PREV    &kp C_PLAY_PAUSE  &kp C_NEXT    &kp F23               &tog 12
-                                                      &hold_boot 0 0  &studio_unlock  &none  &none  &none    &none  &none  &trans  &tog 2  &hold_boot 0 0
+                                                      &hold_boot 0 0  &studio_unlock  &none  &none  &none    &none  &none  &trans  &none  &hold_boot 0 0
             >;
 
             display-name = "Adjust";
@@ -634,7 +551,7 @@
             then-layer = <4>;
         };
 
-        nav_digits {
+        nav_blender {
             if-layers = <3 2>;
             then-layer = <5>;
         };

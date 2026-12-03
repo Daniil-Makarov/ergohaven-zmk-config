@@ -1,0 +1,22 @@
+config ZMK_HOST_LAYERS
+    bool "Let the host computer turn layers on and off over Raw HID"
+    default y
+    depends on RAW_HID
+    help
+      Raw HID comes from the zmk-raw-hid module (raw_hid_adapter shield),
+      enabled only on the qube dongle build. See host_layers.c.
+
+config ZMK_HOST_LAYERS_TIMEOUT_MS
+    int "Drop host-requested layers after this long without a refresh"
+    default 35000
+    depends on ZMK_HOST_LAYERS
+
+config ZMK_HOST_LAYERS_LAYOUT_LAYER
+    int "Layer that is on while the OS layout is not the first one (Ru)"
+    default 1
+    depends on ZMK_HOST_LAYERS
+
+config ZMK_HOST_LAYERS_LAYOUT_GUARD_MS
+    int "Ignore OS layout reports this long after a local En/Ru switch"
+    default 500
+    depends on ZMK_HOST_LAYERS
