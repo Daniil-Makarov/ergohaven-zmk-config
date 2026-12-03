@@ -390,7 +390,7 @@
         // Never toggled from the keymap.
         // Instant modifiers on top of the home-row mods: plain Ctrl / Shift /
         // Alt (no hold-tap delay, e.g. Shift+click) sit on keys Blender has no
-        // use for: Ctrl on the En/Ru switch (pinky, home row), Shift on `"`
+        // use for: Shift on the En/Ru switch (pinky, home row), Ctrl on `"`
         // (pinky, bottom row), Alt on `?` (middle finger, under C). The En/Ru
         // switch moves to nav (see nav_blender). The home-row mods of both
         // hands stay as they are (&trans): Super for Hyprland hotkeys, and
@@ -400,8 +400,8 @@
         blender {
             bindings = <
 &trans      &trans  &trans  &trans  &trans  &trans                    &trans  &trans  &trans  &trans  &trans  &trans
-&kp LCTRL   &trans  &trans  &trans  &trans  &trans                    &trans  &trans  &trans  &trans  &trans  &trans
 &kp LSHIFT  &trans  &trans  &trans  &trans  &trans                    &trans  &trans  &trans  &trans  &trans  &trans
+&kp LCTRL   &trans  &trans  &trans  &trans  &trans                    &trans  &trans  &trans  &trans  &trans  &trans
                     &trans  &kp LALT  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans
             >;
 
@@ -437,15 +437,15 @@
         // (local view), `*` -> KP_MULTIPLY, `-` / `+` -> KP_MINUS / KP_PLUS
         // (zoom), `.` -> KP_DOT (frame selected). Modifiers pass through
         // (Ctrl+KP_1 = back view).
-        // Ctrl / Shift / Alt stay on the same keys as in the blender layer, so
+        // Shift / Ctrl / Alt stay on the same keys as in the blender layer, so
         // the order of pressing nav and a modifier does not matter. The En/Ru
-        // switch (its base key is Ctrl here) goes to nav's Alt+Left / Alt+Right
+        // switch (its base key is Shift here) goes to nav's Alt+Left / Alt+Right
         // keys, which Blender does not use: left = En, right = Ru.
         nav_blender {
             bindings = <
 &trans      &trans     &trans  &trans  &trans  &trans                    &trans           &kp KP_N7  &kp KP_N8  &kp KP_N9  &trans        &trans
-&kp LCTRL   &trans     &trans  &trans  &trans  &trans                    &kp KP_SLASH     &kp KP_N4  &kp KP_N5  &kp KP_N6  &kp KP_MINUS  &trans
-&kp LSHIFT  &layer_en  &trans  &trans  &trans  &layer_ru                 &kp KP_MULTIPLY  &kp KP_N1  &kp KP_N2  &kp KP_N3  &kp KP_PLUS   &trans
+&kp LSHIFT  &trans     &trans  &trans  &trans  &trans                    &kp KP_SLASH     &kp KP_N4  &kp KP_N5  &kp KP_N6  &kp KP_MINUS  &trans
+&kp LCTRL   &layer_en  &trans  &trans  &trans  &layer_ru                 &kp KP_MULTIPLY  &kp KP_N1  &kp KP_N2  &kp KP_N3  &kp KP_PLUS   &trans
                        &trans  &kp LALT  &trans  &trans  &trans    &kp KP_N0  &trans  &trans  &trans  &kp KP_DOT
             >;
 
