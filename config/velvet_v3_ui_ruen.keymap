@@ -408,11 +408,15 @@
             display-name = "Blender";
         };
 
+        // F16 under the left middle finger: mouse and keyboard to the Mac and
+        // back (lan-mouse). On the PC it is a Hyprland bind
+        // (scripts/lan-mouse-teleport.sh), on the Mac side lan-mouse catches it
+        // as its release key (LAN_MOUSE_RELEASE_BIND) -- see ~/nix.
         nav {
             bindings = <
 &kp LC(X)           &kp LC(LS(LEFT_ARROW))  &kp PAGE_DOWN    &kp UP          &kp PAGE_UP      &kp LC(LS(RIGHT_ARROW))                    &kp DELETE       &kp N7   &kp N8     &kp N9   &kp EQUAL     &kp INSERT
 &kp LA(UP_ARROW)    &kp LC(LEFT_ARROW)      &kp LEFT_ARROW   &kp DOWN_ARROW  &kp RIGHT_ARROW  &kp LC(RIGHT_ARROW)                        &kp FSLH         &kp N4   &kp N5     &kp N6   &kp MINUS     &kp UNDERSCORE
-&kp LA(DOWN_ARROW)  &kp LA(LEFT_ARROW)      &kp HOME         &kp LGUI        &kp END          &kp LA(RIGHT_ARROW)                        &kp STAR         &kp N1   &kp N2     &kp N3   &kp PLUS      &kp DELETE
+&kp LA(DOWN_ARROW)  &kp LA(LEFT_ARROW)      &kp HOME         &kp F16         &kp END          &kp LA(RIGHT_ARROW)                        &kp STAR         &kp N1   &kp N2     &kp N3   &kp PLUS      &kp DELETE
                                             &kp LC(LS(TAB))  &kp LC(TAB)     &trans           &trans                   &trans    &kp N0  &mo 8            &trans   &kp COMMA  &kp DOT
             >;
 
