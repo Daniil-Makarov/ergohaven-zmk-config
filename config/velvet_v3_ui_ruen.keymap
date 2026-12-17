@@ -97,9 +97,14 @@
         // a plain tap sends RA(key) / RA(LS(key)). With Ctrl/Alt/GUI held the
         // same keycode as sym_en is sent instead, so hotkeys match (Hyprland
         // matches binds on the first, us, layout).
+        // F15 / F19 with Shift instead of AltGr+9 / AltGr+0: those type `<` `>`
+        // too, but browsers report them as the digit keys, so YouTube's speed
+        // hotkeys did not work. The host maps F15 to `,` `<` and F19 to `.` `>`
+        // in both layouts (xkb options custom:f15_comma and custom:f19_period
+        // in ~/nix/home/dotfiles/xkb).
         ru_lt: ru_lt {
             compatible = "zmk,behavior-mod-morph";
-            bindings = <&kp RA(N9)>, <&kp LT>;
+            bindings = <&kp LS(F15)>, <&kp LT>;
 
             #binding-cells = <0>;
             mods = <(MOD_LCTL|MOD_LALT|MOD_LGUI|MOD_RCTL|MOD_RALT|MOD_RGUI)>;
@@ -108,7 +113,7 @@
 
         ru_gt: ru_gt {
             compatible = "zmk,behavior-mod-morph";
-            bindings = <&kp RA(N0)>, <&kp GT>;
+            bindings = <&kp LS(F19)>, <&kp GT>;
 
             #binding-cells = <0>;
             mods = <(MOD_LCTL|MOD_LALT|MOD_LGUI|MOD_RCTL|MOD_RALT|MOD_RGUI)>;
