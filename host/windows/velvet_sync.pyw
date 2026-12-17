@@ -9,6 +9,11 @@ commands; this script polls the foreground window and sends both:
   keymap). While on, it is repeated every HEARTBEAT seconds: the firmware
   drops the layer by itself after ~35 s without a repeat (script stopped, PC
   rebooted into Linux), and the repeat restores it after a replug.
+- In Blender the layout is always English (and the layer En): Russian only
+  breaks its hotkeys, and the keyboard has no En/Ru switch there. On focus
+  the script switches the window to English and reverts any change; when
+  Blender loses focus, the previous layout comes back. (With "Let me use a
+  different input method for each app window" on, Windows does that itself.)
 - OS layout (0xB1, layout index: 0 = English, 1 = Russian): the En/Ru layer
   follows the Windows layout when it changed without this keyboard (another
   keyboard, Win+Space, boot). Sent when the layout of the foreground window
@@ -48,7 +53,8 @@ import hid  # pip install hidapi
 
 BLENDER_LAYER = 2  # index of the blender layer in velvet_v3_ui_ruen.keymap
 BLENDER_EXE = "blender.exe"
-LANG_RUSSIAN = 0x19  # primary language id of the Russian layout
+LANG_ENGLISH = 0x09  # primary language ids of the layouts
+LANG_RUSSIAN = 0x19
 POLL = 0.1
 HEARTBEAT = 5.0
 
@@ -59,6 +65,9 @@ VID, PID = 0x1D50, 0x615E  # the dongle (ZMK defaults)
 USAGE_PAGE, USAGE = 0xFF60, 0x61
 
 PROCESS_QUERY_LIMITED_INFORMATION = 0x1000
+WM_INPUTLANGCHANGEREQUEST = 0x0050
+SPI_GETTHREADLOCALINPUTSETTINGS = 0x104E
+LAYOUT_RETRY = 0.5  # s between layout requests to the same window
 
 user32 = ctypes.WinDLL("user32", use_last_error=True)
 kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
@@ -67,6 +76,9 @@ user32.GetWindowThreadProcessId.restype = wt.DWORD
 user32.GetWindowThreadProcessId.argtypes = [wt.HWND, ctypes.POINTER(wt.DWORD)]
 user32.GetKeyboardLayout.restype = ctypes.c_void_p  # HKL
 user32.GetKeyboardLayout.argtypes = [wt.DWORD]
+user32.GetKeyboardLayoutList.argtypes = [ctypes.c_int, ctypes.POINTER(ctypes.c_void_p)]
+user32.PostMessageW.argtypes = [wt.HWND, wt.UINT, ctypes.c_size_t, ctypes.c_void_p]
+user32.SystemParametersInfoW.argtypes = [wt.UINT, wt.UINT, ctypes.c_void_p, wt.UINT]
 kernel32.OpenProcess.restype = wt.HANDLE
 kernel32.OpenProcess.argtypes = [wt.DWORD, wt.BOOL, wt.DWORD]
 kernel32.QueryFullProcessImageNameW.argtypes = [
@@ -101,6 +113,24 @@ def foreground() -> tuple[str, int | None]:
         finally:
             kernel32.CloseHandle(handle)
     return exe, (layout if hkl else None)
+
+
+def layout_per_window() -> bool:
+    value = wt.BOOL()
+    user32.SystemParametersInfoW(SPI_GETTHREADLOCALINPUTSETTINGS, 0, ctypes.byref(value), 0)
+    return bool(value.value)
+
+
+def request_layout(language: int) -> None:
+    """Ask the foreground window to switch to the layout of this language."""
+    count = user32.GetKeyboardLayoutList(0, None)
+    layouts = (ctypes.c_void_p * count)()
+    user32.GetKeyboardLayoutList(count, layouts)
+    for hkl in layouts:
+        if ((hkl or 0) & 0x3FF) == language:
+            user32.PostMessageW(user32.GetForegroundWindow(), WM_INPUTLANGCHANGEREQUEST, 0, hkl)
+            return
+    log(f"no keyboard layout for language {language:#x}")
 
 
 class Dongle:
@@ -150,11 +180,27 @@ def main() -> None:
     sent_blender = sent_layout = None
     last_blender = 0.0
     last_check = float("-inf")
+    was_blender = restore_russian = False
+    last_request = float("-inf")
     try:
         while True:
             exe, layout = foreground()
             blender = exe == BLENDER_EXE
             now = time.monotonic()
+
+            if not exe:
+                pass  # no foreground window (focus is moving): decide on the next poll
+            elif blender:
+                if not was_blender:
+                    restore_russian = layout == 1 and not layout_per_window()
+                if layout == 1 and now - last_request >= LAYOUT_RETRY:
+                    request_layout(LANG_ENGLISH)
+                    last_request = now
+            elif was_blender and restore_russian:
+                request_layout(LANG_RUSSIAN)
+                restore_russian = False
+            if exe:
+                was_blender = blender
 
             if now - last_check >= HEARTBEAT:
                 last_check = now
