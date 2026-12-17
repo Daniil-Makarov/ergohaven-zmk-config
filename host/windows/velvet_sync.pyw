@@ -19,6 +19,19 @@ commands; this script polls the foreground window and sends both:
   keyboard, Win+Space, boot). Sent when the layout of the foreground window
   changes and when the dongle is (re)found.
 
+It also stands in for the xkb tricks the keymap relies on (custom options and
+ru(typo) in ~/nix/home/dotfiles/xkb), with a low-level keyboard hook:
+
+- F15 -> `,` (Shift: `<`), F19 -> `.` (Shift: `>`): the ru layer comma and
+  the sym_ru `<` `>`. Only without Ctrl / Alt / Win, like the firmware sends
+  them.
+- Right Alt + key in the Russian layout -> the ru(typo) symbol the sym_ru
+  layer means (see ALTGR_SYMBOLS); the plain Windows Russian layout has none
+  of them on AltGr. Other AltGr keys (AltGr+8 = rouble) go through as usual.
+
+The characters are typed as Unicode input (VK_PACKET), so they do not depend
+on the layout. The hook ignores injected input, including its own.
+
 Report: 32 bytes to the dongle's Raw HID interface (usage page 0xFF60,
 usage 0x61).
 
@@ -31,7 +44,7 @@ Setup:
        reg add "HKU\\.DEFAULT\\Control Panel\\Keyboard" /v InitialKeyboardIndicators /t REG_SZ /d 2 /f
      (the second one needs an admin prompt; it covers the login screen).
   4. Make the keyboard's En/Ru keys switch Windows too. They send F13 / F14
-     (Linux-only xkb trick) and then Left Alt+Shift+1 / Left Alt+Shift+2:
+     (Linux-only xkb trick, Windows ignores them) and then Left Alt+Shift+1 / Left Alt+Shift+2:
      Settings -> Time & language -> Typing -> Advanced keyboard settings ->
      Input language hot keys -> "Switch to English (United States)" ->
      Change Key Sequence -> Enable, Left Alt + Shift, key 1; the same for
@@ -40,13 +53,15 @@ Setup:
        pythonw.exe "<path>\\velvet_sync.pyw"
      pythonw runs it without a console window.
 
-Debug: run it with python.exe instead of pythonw.exe to see the log.
+Debug: run it with python.exe instead of pythonw.exe to see the log; under
+pythonw it goes to %LOCALAPPDATA%\\velvet_sync.log.
 """
 
 import ctypes
 import ctypes.wintypes as wt
 import os
 import sys
+import threading
 import time
 
 import hid  # pip install hidapi
@@ -86,9 +101,22 @@ kernel32.QueryFullProcessImageNameW.argtypes = [
 kernel32.CloseHandle.argtypes = [wt.HANDLE]
 
 
+LOG_FILE = os.path.join(os.environ.get("LOCALAPPDATA", "."), "velvet_sync.log")
+_log_file = None
+
+
 def log(message: str) -> None:
-    if sys.stderr:  # None under pythonw
+    global _log_file
+    if sys.stderr:  # None under pythonw: then into LOG_FILE
         print(message, file=sys.stderr, flush=True)
+        return
+    try:
+        if _log_file is None:
+            _log_file = open(LOG_FILE, "w", encoding="utf-8")
+        _log_file.write(f"{time.strftime('%Y-%m-%d %H:%M:%S')} {message}\n")
+        _log_file.flush()
+    except OSError:
+        pass
 
 
 def foreground() -> tuple[str, int | None]:
@@ -131,6 +159,162 @@ def request_layout(language: int) -> None:
             user32.PostMessageW(user32.GetForegroundWindow(), WM_INPUTLANGCHANGEREQUEST, 0, hkl)
             return
     log(f"no keyboard layout for language {language:#x}")
+
+
+# --- Keyboard hook: the xkb tricks of the keymap, done on Windows ----------
+
+WH_KEYBOARD_LL = 13
+WM_KEYDOWN, WM_SYSKEYDOWN = 0x0100, 0x0104
+LLKHF_EXTENDED, LLKHF_INJECTED = 0x01, 0x10
+INPUT_KEYBOARD = 1
+KEYEVENTF_EXTENDEDKEY, KEYEVENTF_KEYUP, KEYEVENTF_UNICODE = 0x1, 0x2, 0x4
+VK_SHIFT, VK_CONTROL, VK_MENU = 0x10, 0x11, 0x12
+VK_LWIN, VK_RWIN, VK_RMENU = 0x5B, 0x5C, 0xA5
+SCAN_RALT = 0x38  # with the extended flag
+# --debug: log F13..F24 and keys pressed with Right Alt (nothing else).
+DEBUG = "--debug" in sys.argv
+
+# F15 / F19 like xkb options custom:f15_comma / custom:f19_period.
+F_KEY_TEXT = {0x7E: ",<", 0x82: ".>"}  # VK_F15, VK_F19: (plain, shifted)
+
+# ru(typo) AltGr symbols the sym_ru layer sends as RA(key) / RA(LS(key)),
+# by (scan code, shift); scan codes do not depend on the layout. Each one is
+# the sym_en symbol of the same mod-morph in the keymap.
+ALTGR_SYMBOLS = {
+    (0x03, False): "@", (0x03, True): "'",  # 2
+    (0x04, False): "#",  # 3
+    (0x05, False): "$",  # 4
+    (0x07, False): "^",  # 6
+    (0x08, False): "&",  # 7
+    (0x29, False): "`", (0x29, True): "~",  # grave
+    (0x1A, False): "[", (0x1A, True): "{",
+    (0x1B, False): "]", (0x1B, True): "}",
+    (0x2B, False): "|",  # backslash
+}
+
+
+class KBDLLHOOKSTRUCT(ctypes.Structure):
+    _fields_ = [("vkCode", wt.DWORD), ("scanCode", wt.DWORD), ("flags", wt.DWORD),
+                ("time", wt.DWORD), ("dwExtraInfo", ctypes.c_size_t)]
+
+
+class MOUSEINPUT(ctypes.Structure):
+    _fields_ = [("dx", wt.LONG), ("dy", wt.LONG), ("mouseData", wt.DWORD),
+                ("dwFlags", wt.DWORD), ("time", wt.DWORD), ("dwExtraInfo", ctypes.c_size_t)]
+
+
+class KEYBDINPUT(ctypes.Structure):
+    _fields_ = [("wVk", wt.WORD), ("wScan", wt.WORD), ("dwFlags", wt.DWORD),
+                ("time", wt.DWORD), ("dwExtraInfo", ctypes.c_size_t)]
+
+
+class INPUT(ctypes.Structure):
+    class _U(ctypes.Union):
+        _fields_ = [("mi", MOUSEINPUT), ("ki", KEYBDINPUT)]  # mi sets the size
+
+    _anonymous_ = ("u",)
+    _fields_ = [("type", wt.DWORD), ("u", _U)]
+
+
+HOOKPROC = ctypes.WINFUNCTYPE(ctypes.c_ssize_t, ctypes.c_int, wt.WPARAM, wt.LPARAM)
+user32.SetWindowsHookExW.restype = ctypes.c_void_p
+user32.SetWindowsHookExW.argtypes = [ctypes.c_int, HOOKPROC, wt.HINSTANCE, wt.DWORD]
+user32.CallNextHookEx.restype = ctypes.c_ssize_t
+user32.CallNextHookEx.argtypes = [ctypes.c_void_p, ctypes.c_int, wt.WPARAM, wt.LPARAM]
+user32.GetAsyncKeyState.restype = ctypes.c_short
+user32.GetAsyncKeyState.argtypes = [ctypes.c_int]
+user32.SendInput.argtypes = [wt.UINT, ctypes.POINTER(INPUT), ctypes.c_int]
+user32.GetMessageW.argtypes = [ctypes.POINTER(wt.MSG), wt.HWND, wt.UINT, wt.UINT]
+kernel32.GetModuleHandleW.restype = wt.HMODULE
+kernel32.GetModuleHandleW.argtypes = [wt.LPCWSTR]
+
+
+def pressed(vk: int) -> bool:
+    return bool(user32.GetAsyncKeyState(vk) & 0x8000)
+
+
+def foreground_russian() -> bool:
+    thread = user32.GetWindowThreadProcessId(user32.GetForegroundWindow(), None)
+    return ((user32.GetKeyboardLayout(thread) or 0) & 0x3FF) == LANG_RUSSIAN
+
+
+def key_input(vk: int = 0, scan: int = 0, flags: int = 0) -> INPUT:
+    inp = INPUT(type=INPUT_KEYBOARD)
+    inp.ki = KEYBDINPUT(wVk=vk, wScan=scan, dwFlags=flags)
+    return inp
+
+
+def send(*inputs: INPUT) -> None:
+    array = (INPUT * len(inputs))(*inputs)
+    user32.SendInput(len(inputs), array, ctypes.sizeof(INPUT))
+
+
+def text_inputs(text: str) -> list[INPUT]:
+    return [key_input(scan=ord(ch), flags=KEYEVENTF_UNICODE | up)
+            for ch in text for up in (0, KEYEVENTF_KEYUP)]
+
+
+class KeyHook:
+    def __init__(self) -> None:
+        self.swallowed: set[int] = set()  # vk codes whose key-up is ours too
+        self.proc = HOOKPROC(self.callback)  # keep a reference: ctypes callback
+
+    def run(self) -> None:
+        """Install the hook and pump messages (the hook runs in this thread)."""
+        hook = user32.SetWindowsHookExW(
+            WH_KEYBOARD_LL, self.proc, kernel32.GetModuleHandleW(None), 0)
+        if not hook:
+            log(f"keyboard hook failed: {ctypes.get_last_error()}")
+            return
+        log("keyboard hook on")
+        msg = wt.MSG()
+        while user32.GetMessageW(ctypes.byref(msg), None, 0, 0) > 0:
+            pass
+
+    def callback(self, code: int, wparam: int, lparam: int) -> int:
+        try:
+            if code == 0:
+                kb = ctypes.cast(lparam, ctypes.POINTER(KBDLLHOOKSTRUCT)).contents
+                if not kb.flags & LLKHF_INJECTED and self.handle(
+                        kb.vkCode, kb.scanCode, kb.flags,
+                        wparam in (WM_KEYDOWN, WM_SYSKEYDOWN)):
+                    return 1  # swallow the key
+        except Exception as e:  # never let a bug block the keyboard
+            log(f"keyboard hook: {e!r}")
+        return user32.CallNextHookEx(None, code, wparam, lparam)
+
+    def handle(self, vk: int, scan: int, flags: int, down: bool) -> bool:
+        if DEBUG and (0x7C <= vk <= 0x87 or pressed(VK_RMENU) or vk == VK_RMENU):
+            log(f"key {'down' if down else 'up'} vk={vk:#04x} scan={scan:#04x} "
+                f"flags={flags:#04x} shift={pressed(VK_SHIFT)} ru={foreground_russian()}")
+        if not down:
+            if vk in self.swallowed:
+                self.swallowed.discard(vk)
+                return True
+            return False
+
+        shift = pressed(VK_SHIFT)
+        text = F_KEY_TEXT.get(vk)
+        if text is not None:
+            if any(pressed(k) for k in (VK_CONTROL, VK_MENU, VK_LWIN, VK_RWIN)):
+                return False  # a hotkey: leave it alone
+            self.swallowed.add(vk)
+            send(*text_inputs(text[shift]))
+            return True
+
+        if not flags & LLKHF_EXTENDED and pressed(VK_RMENU):
+            symbol = ALTGR_SYMBOLS.get((scan, shift))
+            if symbol is not None and foreground_russian():
+                self.swallowed.add(vk)
+                # Release AltGr (Windows drops its fake Left Ctrl with it), so
+                # the app sees a plain character, then press it again: it is
+                # still held, and its real release comes from the keyboard.
+                ralt = KEYEVENTF_EXTENDEDKEY
+                send(key_input(VK_RMENU, SCAN_RALT, ralt | KEYEVENTF_KEYUP),
+                     *text_inputs(symbol),
+                     key_input(VK_RMENU, SCAN_RALT, ralt))
+                return True
+        return False
 
 
 class Dongle:
@@ -176,6 +360,7 @@ class Dongle:
 
 
 def main() -> None:
+    threading.Thread(target=KeyHook().run, name="keyhook", daemon=True).start()
     dongle = Dongle()
     sent_blender = sent_layout = None
     last_blender = 0.0
@@ -227,4 +412,9 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except BaseException:
+        import traceback
+        log(traceback.format_exc())
+        raise
